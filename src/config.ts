@@ -39,7 +39,7 @@ export function getArcadeOminoCount(mode: ArcadeModeConfig, boardNumber: number)
 export const ARCADE_MODES: ArcadeModeConfig[] = [
   {
     id: 'blitz-2',
-    title: '2-Omino Blitz',
+    title: '2-Omino Rush',
     subtitle: '3 minutes to complete as many 2-Omino boards as you can. No more new boards after time runs out.',
     buttonColorClass: 'bg-green-400',
     bgColorClass: 'bg-green-100',
