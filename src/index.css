@@ -1,0 +1,618 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color: #0f172a;
+  background: #f8fafc;
+  --cell-size: clamp(40px, min(14.5vw, 6.8dvh), 68px);
+  --tray-cell-size: clamp(20px, min(6vw, 3.8dvh), 28px);
+  --tray-padding: 1.5rem;
+  --game-grid-width: calc(var(--cell-size) + var(--cell-size) + var(--cell-size) + var(--cell-size) + var(--cell-size) + 1.5rem);
+}
+
+.arcade-score-panel {
+  min-height: 5.25rem;
+}
+
+.arcade-piece-tray {
+  container-type: inline-size;
+  background-color: color-mix(in srgb, var(--arcade-bg, #f1f5f9) 93%, black);
+  border-color: color-mix(in srgb, var(--arcade-bg, #f1f5f9) 82%, black);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .arcade-piece-tray {
+    background-color: oklch(from var(--arcade-bg, #f1f5f9) calc(l - 0.045) min(c * 1.8, 0.16) h);
+    border-color: oklch(from var(--arcade-bg, #f1f5f9) calc(l - 0.1) min(c * 2.5, 0.2) h);
+  }
+}
+
+.tray-layout,
+.piece-tray-content {
+  --tray-gap: calc(12px + clamp(0px, (100cqw - var(--tray-columns) * var(--tray-cell-size) - var(--tray-fixed-width)) / var(--tray-gap-count), 8px));
+}
+
+.tray-layout,
+.arcade-tray-content {
+  column-gap: var(--tray-gap);
+}
+
+@media (max-width: 767px) {
+  .piece-tray {
+    container-type: inline-size;
+  }
+
+  .piece-tray-content {
+    column-gap: var(--tray-gap);
+  }
+}
+
+.arcade-tray-content {
+  --arcade-fit-cell-size: min(var(--tray-cell-size), (100cqw - var(--tray-fixed-width)) / var(--tray-columns));
+}
+
+.arcade-tray-content > [data-tray-omino-id] {
+  --tray-cell-size: var(--arcade-fit-cell-size);
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cell-size: clamp(44px, min(14vw, 10.5dvh), 68px);
+    --tray-cell-size: clamp(20px, 4.5dvh, 30px);
+  }
+}
+
+@media (orientation: portrait) {
+  .game-control-row {
+    width: min(100%, max(var(--game-grid-width), 15rem));
+    gap: 0.25rem;
+  }
+
+  .game-piece-buttons {
+    gap: 0.25rem;
+  }
+
+  .game-piece-control {
+    padding-inline: 0.25rem;
+    font-size: clamp(0.55rem, calc(var(--cell-size) * 0.28), 1rem);
+  }
+
+  .game-counter {
+    padding-inline: 0.25rem;
+    font-size: clamp(1rem, calc(var(--cell-size) * 0.5), 1.5rem);
+  }
+
+  .daily-control-row .game-piece-buttons {
+    gap: 0.5rem;
+  }
+}
+
+@supports not (font-size: calc(32px * 0.28)) {
+  @media (orientation: portrait) {
+    .game-piece-control {
+      font-size: clamp(0.55rem, min(4.06vw, 1.568dvh), 1rem);
+    }
+
+    .game-counter {
+      font-size: clamp(1rem, min(7.25vw, 2.8dvh), 1.5rem);
+    }
+  }
+}
+
+@media (orientation: portrait) and (min-width: 768px) {
+  .game-piece-panel {
+    width: var(--game-grid-width);
+  }
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .daily-control-row .game-piece-control {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  :root {
+    --cell-size: clamp(36px, min(14.5vw, 5.6dvh), 68px);
+  }
+
+  .game-shell {
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 600px) {
+  :root {
+    --cell-size: clamp(32px, min(14.5vw, 5.6dvh), 68px);
+    --tray-padding: 0.5rem;
+  }
+
+  .game-shell {
+    padding-block: 0.25rem;
+  }
+
+  .game-shell > header > p {
+    display: none;
+  }
+
+  .arcade-hud {
+    gap: 0.25rem;
+  }
+
+  .piece-tray {
+    padding-block: 0.5rem;
+  }
+
+  .piece-tray-content {
+    inset-block: 9px;
+  }
+
+  .tray-layout,
+  .piece-tray-content {
+    row-gap: 0.75rem;
+  }
+}
+
+@media (max-width: 767px), (max-height: 760px) {
+  .arcade-game-shell {
+    --cell-size: clamp(24px, min(14.5vw, (100dvh - 465px) / 5), 68px);
+    --tray-cell-size: clamp(14px, min(6vw, 3dvh), 24px);
+    --tray-padding: 0.5rem;
+    gap: 0.25rem;
+    padding-block: 0.25rem;
+  }
+
+  .arcade-game-shell .game-mode-row {
+    column-gap: 0.5rem;
+  }
+
+  .arcade-game-shell .arcade-hud {
+    gap: 0.25rem;
+  }
+
+  .arcade-game-shell .arcade-hud button {
+    padding-inline: 0.375rem;
+  }
+
+  .arcade-game-shell .arcade-score-panel {
+    min-height: 3rem;
+  }
+
+  .arcade-game-shell .arcade-score-panel > div:first-child {
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+
+  .arcade-game-shell .arcade-score-actions {
+    height: 1.75rem;
+  }
+
+  .arcade-game-shell .arcade-score-actions button {
+    font-size: 0.875rem;
+  }
+
+  .arcade-game-shell .piece-tray {
+    padding-block: 0.5rem;
+  }
+
+  .arcade-game-shell .piece-tray-content {
+    inset-block: 9px;
+  }
+}
+
+@media (max-height: 600px) {
+  .game-shell > header {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .game-shell > header > p {
+    display: none;
+  }
+
+  .daily-game-shell,
+  .arcade-mode-shell {
+    gap: 0.25rem;
+    padding-block: 0.25rem;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 520px) {
+  .daily-game-shell {
+    --cell-size: clamp(20px, min(14.5vw, (100dvh - 360px) / 5), 68px);
+    --tray-cell-size: clamp(14px, min(6vw, 3dvh), 24px);
+  }
+}
+
+@media (orientation: portrait) and (max-height: 520px) {
+  .arcade-game-shell {
+    --cell-size: clamp(20px, min(14.5vw, (100dvh - 465px) / 5), 68px);
+  }
+}
+
+@media (max-width: 479px) {
+  .arcade-game-shell .game-mode-row {
+    column-gap: 0.25rem;
+  }
+
+  @media (orientation: portrait) and (max-width: 767px) {
+    .arcade-game-shell .game-header > p,
+    .arcade-game-shell .game-header > h1 {
+      display: none;
+    }
+  }
+
+  @media (orientation: portrait) and (max-width: 767px) and (min-height: 601px) {
+    .arcade-game-shell {
+      --cell-size: clamp(24px, min(14.5vw, (100dvh - 420px) / 5), 68px);
+    }
+  }
+
+  .arcade-game-shell .arcade-hud {
+    font-size: 0.875rem;
+  }
+
+  .arcade-game-shell .arcade-hud button {
+    font-size: 0.75rem;
+  }
+
+  .arcade-game-shell .arcade-score-panel > div:first-child[role="status"] {
+    column-gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 760px) {
+  .arcade-game-shell {
+    --cell-size: clamp(24px, min(10vw, (100dvh - 255px) / 5), 68px);
+    --tray-cell-size: clamp(14px, min(4vw, 4dvh), 24px);
+    --tray-padding: 0.25rem;
+  }
+
+  .arcade-game-shell > header {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .arcade-game-shell > header > p {
+    display: none;
+  }
+
+  .arcade-game-body {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .arcade-game-area {
+    position: relative;
+    width: 100%;
+  }
+
+  .arcade-game-area > div:last-child {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(45%, 20rem);
+  }
+
+  .arcade-game-body .game-piece-panel {
+    width: min(45%, 20rem);
+  }
+
+  .arcade-game-body .game-piece-buttons {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+
+  .arcade-game-body .game-piece-control {
+    padding-inline: 0.25rem;
+    font-size: clamp(0.65rem, 2.7dvh, 0.875rem);
+    white-space: nowrap;
+  }
+
+  .arcade-game-body .game-counter {
+    padding-inline: 0.25rem;
+    font-size: clamp(1rem, 3dvh, 1.5rem);
+  }
+
+  .arcade-game-shell .piece-tray {
+    padding-block: 0.25rem;
+  }
+
+  .arcade-game-shell .piece-tray-content {
+    inset-block: 5px;
+  }
+
+  .daily-game-shell {
+    --cell-size: clamp(20px, min(10vw, (100dvh - 170px) / 5), 68px);
+    --tray-cell-size: clamp(12px, min(4vw, 3.5dvh), 24px);
+    --tray-padding: 0.25rem;
+    gap: 0.25rem;
+    padding-block: 0.25rem;
+  }
+
+  .daily-solved-shell {
+    --cell-size: clamp(20px, min(10vw, (100dvh - 210px) / 5), 68px);
+  }
+
+  .daily-game-shell > header {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .daily-game-shell > header > p {
+    display: none;
+  }
+
+  .daily-game-body {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .daily-game-body .game-piece-panel {
+    width: min(45%, 20rem);
+  }
+
+  .daily-game-body .game-piece-buttons {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+
+  .daily-game-body .game-piece-control {
+    padding-inline: 0.25rem;
+    font-size: clamp(0.65rem, 2.7dvh, 0.875rem);
+    white-space: nowrap;
+  }
+
+  .daily-game-body .game-counter {
+    padding-inline: 0.25rem;
+    font-size: clamp(1rem, 3dvh, 1.5rem);
+  }
+
+  .daily-game-shell .piece-tray {
+    padding-block: 0.25rem;
+  }
+
+  .daily-game-shell .piece-tray-content {
+    inset-block: 5px;
+  }
+
+  .arcade-mode-shell > header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .arcade-mode-shell > header > p {
+    display: none;
+  }
+
+  .arcade-mode-selection > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+@media (max-height: 350px) {
+  .arcade-game-shell {
+    gap: 2px;
+    padding-block: 2px;
+  }
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.undo-target {
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 6px, rgb(15 23 42 / 15%) 6px 8px),
+    repeating-linear-gradient(-45deg, transparent 0 6px, rgb(15 23 42 / 15%) 6px 8px);
+}
+
+@keyframes rush-score-pop {
+  from { transform: translate(-50%, -50%); }
+  to { transform: translate(calc(-50% + var(--score-drift, 0px)), calc(-100dvh - 200%)); }
+}
+
+.rush-score-pop {
+  animation: rush-score-pop 3.4s ease-in forwards;
+  font-family: Chango, sans-serif;
+  text-shadow: 0 1px 3px black, 0 0 6px black, 0 0 6px black;
+}
+
+@keyframes rush-score-wobble {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+@keyframes rush-score-grow {
+  0% { scale: 1; animation-timing-function: ease-out; }
+  38% { scale: 2.45; animation-timing-function: ease-in-out; }
+  70% { scale: 1.85; animation-timing-function: ease-in-out; }
+  100% { scale: 2; }
+}
+
+.rush-score-wobble {
+  display: inline-block;
+  animation:
+    rush-score-wobble 0.4s ease-in-out infinite alternate,
+    rush-score-grow 0.65s forwards;
+}
+
+.rush-score-pop-left {
+  --score-drift: -2rem;
+}
+
+.rush-score-pop-right {
+  --score-drift: 2rem;
+}
+
+@keyframes arcade-time-bonus {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -1.5rem); }
+}
+
+.arcade-time-bonus {
+  animation: arcade-time-bonus 1.5s ease-out forwards;
+  pointer-events: none;
+  text-shadow: 0 1px 3px white, 0 0 6px white;
+}
+
+@keyframes perfect-pop {
+  0%, 30% {
+    transform: translate(-50%, -50%);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(-50%, calc(-100dvh - 200%));
+  }
+}
+
+@keyframes perfect-wobble {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes perfect-grow {
+  0% { scale: 0.4; animation-timing-function: ease-out; }
+  38% { scale: 1.65; animation-timing-function: ease-in-out; }
+  70% { scale: 1.25; animation-timing-function: ease-in-out; }
+  100% { scale: 1.4; }
+}
+
+.perfect-pop {
+  animation: perfect-pop 3.4s forwards;
+  font-family: Chango, sans-serif;
+  text-shadow: 0 2px 4px black, 0 0 8px black, 0 0 8px black;
+}
+
+.perfect-wobble {
+  display: inline-block;
+  animation:
+    perfect-wobble 0.36s ease-in-out infinite alternate,
+    perfect-grow 0.65s forwards;
+}
+
+@keyframes perfect-confetti-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--cx)); }
+}
+
+@keyframes perfect-confetti-y {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.15, 0.85, 0.35, 1);
+  }
+  30% {
+    transform: translateY(var(--cy-peak));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.65);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--cy-fall));
+    opacity: 0;
+  }
+}
+
+@keyframes perfect-confetti-spin {
+  from { transform: rotate3d(var(--rx), var(--ry), 1, 0deg); }
+  to { transform: rotate3d(var(--rx), var(--ry), 1, 360deg); }
+}
+
+.perfect-confetti-x {
+  animation: perfect-confetti-x var(--dur) cubic-bezier(0.12, 0.72, 0.25, 1) var(--delay) both;
+}
+
+.perfect-confetti-y {
+  animation: perfect-confetti-y var(--dur) linear var(--delay) both;
+}
+
+.perfect-confetti-piece {
+  animation: perfect-confetti-spin var(--spin-dur) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes rush-score-pop-reduced {
+    0%, 70% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .rush-score-pop {
+    animation-name: rush-score-pop-reduced;
+    transform: translate(-50%, -50%);
+  }
+
+  .rush-score-wobble {
+    animation: none;
+    scale: 2;
+  }
+
+  .arcade-time-bonus {
+    animation: rush-score-pop-reduced 1.5s ease-out forwards;
+    transform: translateX(-50%);
+  }
+
+  .perfect-pop {
+    animation: rush-score-pop-reduced 2.4s forwards;
+    transform: translate(-50%, -50%);
+  }
+
+  .perfect-wobble {
+    animation: none;
+    scale: 1.35;
+  }
+
+  .perfect-confetti-layer {
+    display: none;
+  }
+}
+
+/* Desktop daily tray: fixed-height circle with one slot per piece, so removing pieces never resizes it. */
+@media (min-width: 768px) {
+  .daily-circle-tray {
+    --circle-r: max(calc(3.2 * var(--tray-cell-size)), calc((3.6 * var(--tray-cell-size) + 8px) * var(--circle-factor)));
+    --circle-rx: min(var(--circle-r), calc(50% - 2 * var(--tray-cell-size) - 8px));
+    --circle-ry: calc(var(--circle-r) * var(--circle-ry-scale));
+    min-height: calc(2 * var(--circle-ry) + 4 * var(--tray-cell-size) + 12px + 1.5rem + 2px);
+  }
+
+  .daily-circle-tray .piece-tray-content {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .daily-circle-tray .tray-circle-item {
+    --pitch: calc(var(--tray-cell-size) + 4px);
+    /* Bigger pieces sit further out; the clamps keep each piece inside the tray. */
+    --rx-i: calc(var(--circle-rx) + (var(--ext) - 1.75) * var(--pitch) * 1.2);
+    --ry-i: calc(var(--circle-ry) + (var(--ext) - 1.75) * var(--pitch) * 1.2);
+    --x-limit: calc(50% - var(--hw) * var(--pitch) - 4px);
+    --y-limit: calc(50% - var(--hh) * var(--pitch) - 4px);
+    position: absolute;
+    left: calc(50% + clamp(-1 * var(--x-limit), var(--cx) * var(--rx-i), var(--x-limit)));
+    top: calc(50% + clamp(-1 * var(--y-limit), var(--cy) * var(--ry-i), var(--y-limit)));
+    translate: calc(-50% + var(--ox) * var(--pitch)) calc(-50% + var(--oy) * var(--pitch));
+  }
+}

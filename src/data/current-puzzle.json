@@ -1,0 +1,339 @@
+{
+  "date": "2026-11-19",
+  "version": 20,
+  "board": [
+    {
+      "id": "cell-0-0",
+      "x": 0,
+      "y": 0,
+      "baseLetter": "C",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-1-0",
+      "x": 1,
+      "y": 0,
+      "baseLetter": "E",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-2-0",
+      "x": 2,
+      "y": 0,
+      "baseLetter": "Z",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-3-0",
+      "x": 3,
+      "y": 0,
+      "baseLetter": "P",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-4-0",
+      "x": 4,
+      "y": 0,
+      "baseLetter": "S",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-0-1",
+      "x": 0,
+      "y": 1,
+      "baseLetter": "Z",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-1-1",
+      "x": 1,
+      "y": 1,
+      "baseLetter": "",
+      "isBlackSquare": true
+    },
+    {
+      "id": "cell-2-1",
+      "x": 2,
+      "y": 1,
+      "baseLetter": "Y",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-3-1",
+      "x": 3,
+      "y": 1,
+      "baseLetter": "",
+      "isBlackSquare": true
+    },
+    {
+      "id": "cell-4-1",
+      "x": 4,
+      "y": 1,
+      "baseLetter": "E",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-0-2",
+      "x": 0,
+      "y": 2,
+      "baseLetter": "S",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-1-2",
+      "x": 1,
+      "y": 2,
+      "baseLetter": "Q",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-2-2",
+      "x": 2,
+      "y": 2,
+      "baseLetter": "O",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-3-2",
+      "x": 3,
+      "y": 2,
+      "baseLetter": "N",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-4-2",
+      "x": 4,
+      "y": 2,
+      "baseLetter": "F",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-0-3",
+      "x": 0,
+      "y": 3,
+      "baseLetter": "H",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-1-3",
+      "x": 1,
+      "y": 3,
+      "baseLetter": "",
+      "isBlackSquare": true
+    },
+    {
+      "id": "cell-2-3",
+      "x": 2,
+      "y": 3,
+      "baseLetter": "W",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-3-3",
+      "x": 3,
+      "y": 3,
+      "baseLetter": "",
+      "isBlackSquare": true
+    },
+    {
+      "id": "cell-4-3",
+      "x": 4,
+      "y": 3,
+      "baseLetter": "E",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-0-4",
+      "x": 0,
+      "y": 4,
+      "baseLetter": "C",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-1-4",
+      "x": 1,
+      "y": 4,
+      "baseLetter": "H",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-2-4",
+      "x": 2,
+      "y": 4,
+      "baseLetter": "E",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-3-4",
+      "x": 3,
+      "y": 4,
+      "baseLetter": "G",
+      "isBlackSquare": false
+    },
+    {
+      "id": "cell-4-4",
+      "x": 4,
+      "y": 4,
+      "baseLetter": "T",
+      "isBlackSquare": false
+    }
+  ],
+  "ominoes": [
+    {
+      "id": "omino-1",
+      "modifier": -2,
+      "colorClass": "bg-purple-400",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "isLocked": false
+    },
+    {
+      "id": "omino-2",
+      "modifier": -1,
+      "colorClass": "bg-orange-400",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "isLocked": false
+    },
+    {
+      "id": "omino-3",
+      "modifier": 2,
+      "colorClass": "bg-red-400",
+      "cells": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "isLocked": false
+    },
+    {
+      "id": "omino-4",
+      "modifier": 1,
+      "colorClass": "bg-blue-400",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "isLocked": false
+    },
+    {
+      "id": "omino-5",
+      "modifier": -1,
+      "colorClass": "bg-green-400",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "isLocked": false
+    }
+  ],
+  "answers": [
+    "BEARS",
+    "SPOKE",
+    "CHEFS",
+    "BASIC",
+    "ABOVE",
+    "SEEDS"
+  ]
+}
