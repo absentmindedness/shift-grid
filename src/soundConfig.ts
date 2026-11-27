@@ -37,7 +37,7 @@ export const SOUND_CONFIG = {
   ominoLock: { file: 'paper_ruffle.wav', volume: 0.9, pitchShift: 1, pitchJitter: 0.03 },
   ominoUnlock: { file: 'paper_ruffle.wav', volume: 0.9, pitchShift: .85, pitchJitter: 0.03 },
   //wordScore: { file: 'spoon_on_mug_slowed_1.wav', volume: 0.8, pitchShift: 1, pitchJitter: 0.25 },
-  wordScore: { file: 'CML_mini_win.wav', volume: 0.8, pitchShift: 1.1, pitchJitter: 0.15 },
+  wordScore: { file: 'CML_mini_win.wav', volume: 0.8, pitchShift: 1.1, pitchJitter: 0.16 },
   boardClear: { file: 'CML_tiny_win.wav', volume: 0.4, pitchShift: 1.2, pitchJitter: 0 },
   dailyWin: { file: 'CML_win.wav', volume: 0.5, pitchShift: 1, pitchJitter: 0.0 },
   boardReset: { file: null, volume: 0.6, pitchShift: 1, pitchJitter: 0 },
