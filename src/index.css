@@ -295,18 +295,19 @@
 
   .arcade-game-area {
     position: relative;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
   }
 
   .arcade-game-area > div:last-child {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: min(45%, 20rem);
+    width: min(20rem, calc(100vw - 5 * var(--cell-size) - 5rem));
   }
 
   .arcade-game-body .game-piece-panel {
-    width: min(45%, 20rem);
+    width: min(20rem, calc(100vw - 5 * var(--cell-size) - 5rem));
   }
 
   .arcade-game-body .game-piece-buttons {
@@ -362,7 +363,7 @@
   }
 
   .daily-game-body .game-piece-panel {
-    width: min(45%, 20rem);
+    width: min(20rem, calc(100vw - 5 * var(--cell-size) - 5rem));
   }
 
   .daily-game-body .game-piece-buttons {
